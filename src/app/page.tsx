@@ -1,102 +1,98 @@
+"use client";
 import Image from "next/image";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 w-full bg-black/70 backdrop-blur-md z-50 shadow-lg">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+          {/* Left - Logo / Name */}
+          <h1 className="text-2xl font-extrabold text-purple-400 tracking-wide">
+            Cosmic AI Hub
+          </h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
+          {/* Right - Links */}
+          <div className="flex gap-8 text-lg">
+            <a href="#home" className="hover:text-purple-300 transition">Home</a>
+            <a href="#features" className="hover:text-purple-300 transition">Features</a>
+            <a href="#projects" className="hover:text-purple-300 transition">Projects</a>
+            <a href="#contact" className="hover:text-purple-300 transition">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="h-screen flex flex-col justify-center items-center text-center px-6">
+        <h2 className="text-5xl font-extrabold text-purple-400 mb-6 drop-shadow-lg">
+          Welcome to Cosmic AI Hub
+        </h2>
+        <p className="text-lg text-gray-300 max-w-2xl leading-relaxed">
+          Hi, I’m <span className="font-bold text-white">Mubashar Hassan</span> 🚀  
+          This is my interactive portfolio project made with Next.js 15 + Tailwind CSS.  
+          Explore features, projects, and get in touch with me.
+        </p>
+        <div className="mt-8 flex gap-4">
+          <a href="#features" className="bg-purple-600 px-6 py-3 rounded-lg shadow-lg hover:bg-purple-700 transition">
+            Explore Features
           </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+          <a href="#contact" className="border border-purple-400 px-6 py-3 rounded-lg hover:bg-purple-400 hover:text-black transition">
+            Contact Me
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 px-6 bg-gray-900/60 backdrop-blur-md">
+        <h3 className="text-4xl font-bold text-center text-purple-300 mb-12">Features</h3>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="p-6 bg-black/50 rounded-xl shadow-lg hover:scale-105 transition">
+            <h4 className="text-xl font-bold text-purple-400 mb-3">AI Integration</h4>
+            <p className="text-gray-300">Cutting-edge AI powered solutions for the future.</p>
+          </div>
+          <div className="p-6 bg-black/50 rounded-xl shadow-lg hover:scale-105 transition">
+            <h4 className="text-xl font-bold text-purple-400 mb-3">Cosmic Design</h4>
+            <p className="text-gray-300">Beautiful UI with a futuristic cosmic theme.</p>
+          </div>
+          <div className="p-6 bg-black/50 rounded-xl shadow-lg hover:scale-105 transition">
+            <h4 className="text-xl font-bold text-purple-400 mb-3">VIP Portfolio</h4>
+            <p className="text-gray-300">Showcase your info, skills, and projects in style.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-6">
+        <h3 className="text-4xl font-bold text-center text-purple-300 mb-12">Projects</h3>
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="bg-black/50 p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <Image src="/hassan.jpg" alt="Project 1" width={600} height={400} className="rounded-lg mb-4" />
+            <h4 className="text-xl font-bold text-purple-400">AI Dashboard</h4>
+            <p className="text-gray-300">A futuristic dashboard powered by AI insights.</p>
+          </div>
+          <div className="bg-black/50 p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <Image src="/hassan.jpg" alt="Project 2" width={600} height={400} className="rounded-lg mb-4" />
+            <h4 className="text-xl font-bold text-purple-400">Cosmic Portfolio</h4>
+            <p className="text-gray-300">An interactive portfolio with glowing cosmic effects.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-6 bg-gray-900/60 backdrop-blur-md text-center">
+        <h3 className="text-4xl font-bold text-purple-300 mb-6">Get in Touch</h3>
+        <p className="text-gray-300 mb-6">
+          📧 Email: <span className="font-bold">hassanmubashar101@gmail.com</span> <br />
+          📱 WhatsApp: <span className="font-bold">03472750600</span>
+        </p>
+        <a href="mailto:hassanmubashar101@gmail.com" className="bg-purple-600 px-8 py-3 rounded-lg shadow-lg hover:bg-purple-700 transition">
+          Send Email
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-6 text-center text-gray-400 bg-black/70">
+        © {new Date().getFullYear()} Mubashar Hassan | Cosmic AI Hub ✨
       </footer>
     </div>
   );
